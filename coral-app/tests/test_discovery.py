@@ -14,6 +14,8 @@ What lives elsewhere, on purpose:
   in its own suite.
 """
 
+from abc import ABC, abstractmethod
+
 import pytest
 from coral_app import (
     BUILTINS,
@@ -25,7 +27,7 @@ from coral_app import (
 )
 from coral_app.registry import save_registry_to_file
 from coral_core import Plugin
-from specimen import BUILTIN_CLASH, CLASS_CLASH, FUNCTION_CLASH, RIVAL, SPECIMEN
+from specimen import BUILTIN_CLASH, CLASS_CLASH, FUNCTION_CLASH, HIERARCHY_CLASH, RIVAL, SPECIMEN
 
 
 class TestLoadFailsLoud:
@@ -225,3 +227,96 @@ class TestDuplicateNodeTypeIsRefused:
         WHEN it is selected alone
         THEN the map is built normally — the rule refuses duplicates, not plugins."""
         assert "shared_label" in build_function_map(include=[SPECIMEN])
+
+
+class TestPluginsDoNotShareAHierarchy:
+    """A class registered by one plugin may not derive from a class registered by another: the
+    override rules are checked within one plugin's declarations, so across plugins nothing would."""
+
+    @pytest.mark.parametrize(
+        "selection",
+        [[SPECIMEN, HIERARCHY_CLASH], [HIERARCHY_CLASH, SPECIMEN]],
+        ids=["base-first", "subclass-first"],
+    )
+    def test_a_subclass_of_another_plugin_s_class_is_refused(self, specimen_plugins, selection):
+        """GIVEN a plugin registering a subclass of a class the specimen registers
+        WHEN the class map is built with both selected, in either order
+        THEN a plain ValueError names both classes and both plugins: no name is declared twice,
+             so it is not a DuplicateNodeTypeError."""
+        with pytest.raises(
+            ValueError,
+            match=r"class 'Audited' of plugin 'hierarchy-clash' derives from class 'Accumulator' "
+            r"of plugin 'specimen'",
+        ) as raised:
+            build_class_map(include=selection)
+
+        assert type(raised.value) is ValueError
+
+    def test_the_subclass_s_plugin_selected_alone_is_fine(self, specimen_plugins):
+        """GIVEN the same plugin, selected without the one registering the base
+        WHEN the class map is built
+        THEN no error: an unregistered base is shared with no plugin."""
+        assert list(build_class_map(include=[HIERARCHY_CLASH])) == ["Audited"]
+
+    @pytest.mark.parametrize(
+        "selection, message",
+        [
+            (["first", "second"], r"as 'Base' by plugin 'first' and as 'Other' by plugin 'second'"),
+            (["second", "first"], r"as 'Other' by plugin 'second' and as 'Base' by plugin 'first'"),
+        ],
+        ids=["in-order", "reversed"],
+    )
+    def test_one_class_under_two_keys_is_a_duplicate(self, monkeypatch, selection, message):
+        """GIVEN two plugins registering one class under two keys, one also registering a subclass
+        WHEN the class map is built with both selected, in either order
+        THEN DuplicateNodeTypeError naming the class, both keys and both plugins: the subclass's
+             base is one both plugins hold, so a shared-hierarchy message would mislead."""
+
+        class Base:
+            def __init__(self, size: int): ...
+
+        class Child(Base): ...
+
+        first, second = Plugin(), Plugin()
+        first.cls(Base)
+        first.cls(Child)
+        second.cls(Base, name="Other")
+        monkeypatch.setattr("coral_app.load", {"first": first, "second": second}.__getitem__)
+
+        with pytest.raises(DuplicateNodeTypeError, match=r"class 'Base' is registered " + message):
+            build_class_map(include=selection)
+
+
+class TestAVirtualSubclassIsUnrelated:
+    """A class's bases are decided by inheritance: ABC registration, or a ``__subclasshook__``,
+    relates no registered class to another, so it refuses nothing at load. An instance of a virtual
+    subclass is refused by the abstract class's methods instead."""
+
+    @pytest.mark.parametrize("hook", [False, True], ids=["register", "subclasshook"])
+    def test_a_virtual_subclass_across_plugins_loads(self, monkeypatch, hook):
+        """GIVEN one plugin registering an abstract class, another a class that is its virtual
+             subclass, by ABC registration or by the abstract class's __subclasshook__
+        WHEN the class map is built with both selected
+        THEN both are registered: neither is a base of the other."""
+        meters, gauges = Plugin(), Plugin()
+
+        @meters.cls
+        class Meter(ABC):
+            @classmethod
+            def __subclasshook__(cls, other):
+                return True if hook and hasattr(other, "read") else NotImplemented
+
+            @meters.method(const=True)
+            @abstractmethod
+            def read(self) -> float: ...
+
+        @gauges.cls
+        class Gauge:
+            def read(self) -> float:
+                return 1.0
+
+        if not hook:
+            Meter.register(Gauge)
+        monkeypatch.setattr("coral_app.load", {"meters": meters, "gauges": gauges}.__getitem__)
+
+        assert list(build_class_map(include=["meters", "gauges"])) == ["Meter", "Gauge"]
