@@ -128,7 +128,7 @@ either.
 
 Not fixable by better annotations: `list_get` cannot know its element type. The fix is in the other two
 repos, and the order matters, so both are filed with that noted —
-[dealiiX-platform#215](https://github.com/2listic/dealiiX-platform/issues/215) for the rule and the
+[dealiiX-platform#215](https://github.com/2listic/coral/issues/215) for the rule and the
 edge-dropping, [#34](https://github.com/2listic/coral-python/issues/34) for the mirror-image gap
 (coral-python renders a class annotation as `"any"`, so the editor cannot check class wiring at all;
 relaxing the platform rule first would make that worse).

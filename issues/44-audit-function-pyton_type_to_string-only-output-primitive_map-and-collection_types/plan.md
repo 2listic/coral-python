@@ -25,7 +25,7 @@ actually been run and passed.
 7. No issue, PR, step or decision numbers in code, docstrings or comments (`CLAUDE.md`, Key
    Constraints). Keep the reasoning, drop the citation.
 8. Vocabulary: **front end** = dealiiX-platform (TypeScript); **back end** = coral-python, or the
-   C++ `2listic/coral`. The word "editor" is banned — it is ambiguous (the C++ repo's local directory
+   C++ `2listic/coral-cpp`. The word "editor" is banned — it is ambiguous (the C++ repo's local directory
    is called `coral-editor`).
 9. Under `coral-core/tests` and `coral-app/tests`, never write a string literal equal to a plugin
    name (`"math"`, `"string"`, `"phiflow"`, `"pypde"`) — not even in a docstring: the invariants
@@ -92,7 +92,7 @@ front end types that output itself (§1.3).
 - Consequence today: with `self` typed `"any"`, any source is accepted into an instance port — class
   wiring is not checked in the front end at all.
 
-### 1.4 How the C++ back end does it (`2listic/coral`, read from source)
+### 1.4 How the C++ back end does it (`2listic/coral-cpp`, read from source)
 - One function, `detail::hash<T>()`, names both a type's node entry and every socket of that type
   (`core/include/coral.h:1425`, `:1455`). A method's instance port is therefore the class's node type
   string — what this plan does for Python.
@@ -110,7 +110,7 @@ Example: `class Sphere(Shape)`, both registered; `Sphere.volume` has `self: Sphe
 The front end keeps one type name per output, so it cannot satisfy both rows. The fix is on its side
 — **dealiiX-platform#224** (posted): keep the output as its own type and accept a target that is an
 ancestor, walking `base`. The C++ limitations (one level; no edge type check at load) are
-**2listic/coral#63** (posted). Neither is part of this plan.
+**2listic/coral-cpp#63** (posted). Neither is part of this plan.
 
 Python registers **every** public method of a class, inherited ones included (`nodeports.py:115`,
 `dir(cls)`), so `Sphere.volume` and `Sphere.area` always exist with `self: "Sphere"`.
@@ -347,7 +347,7 @@ Every wording is shown as a diff and approved by the user.
 
 ## 7. External issues already posted (context, not work)
 - dealiiX-platform#224 — front end cannot validate edges between a derived type and its own type.
-- 2listic/coral#63 — C++: multi-level inheritance cannot be registered; edge types are not checked
+- 2listic/coral-cpp#63 — C++: multi-level inheritance cannot be registered; edge types are not checked
   when a network is loaded.
 - dealiiX-platform#215 — `"any"` wildcard on both sides + numeric widening: **already landed** on
   `main`.
