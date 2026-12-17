@@ -203,7 +203,7 @@ directory on the first line of `__init__`, before validation — does exactly wh
 for: the platform sees an empty directory, not the previous job's timeline.
 
 **The UI half is answered, and the answer is a platform bug** — filed as
-[dealiiX-platform#217](https://github.com/2listic/dealiiX-platform/issues/217). Issue #30 asked
+[dealiiX-platform#217](https://github.com/2listic/coral/issues/217). Issue #30 asked
 whether an empty directory reads as "nothing ran" or as "still starting". It reads as **neither**:
 `NodeStatusModal` keeps the previous job's rows when a job writes no markers, and its poll's stop
 condition — derived from that stale map — then returns before the first fetch, so nothing corrects
@@ -243,7 +243,7 @@ this review is short.
 
 | where | what |
 | --- | --- |
-| [dealiiX-platform#217](https://github.com/2listic/dealiiX-platform/issues/217) | `NodeStatusModal` shows the previous job's rows when a job produces no status files, and then stops polling. Blocks *observing* the failed-before-starting case; not a backend defect |
+| [dealiiX-platform#217](https://github.com/2listic/coral/issues/217) | `NodeStatusModal` shows the previous job's rows when a job produces no status files, and then stops polling. Blocks *observing* the failed-before-starting case; not a backend defect |
 
 Check 3's misdiagnosis is left for the author to file or not — pre-existing, and outside this PR
 either way.

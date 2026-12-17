@@ -18,7 +18,7 @@ it depends on.
 | --- | --- | --- |
 | 1 | graph files used non-numeric node ids, so they could not round-trip through the editor | **fixed** in `622c94b` and verified — the author also renamed edge keys and added a guard test |
 | 2 | `source_output` silently unwraps a tuple from a single-output node | not this PR's code (PR #24's `executor.py`) → [#31](https://github.com/2listic/coral-python/issues/31) |
-| 3 | the collections↔math fixture loses two edges when loaded in the editor | the fixture is correct; the editor's rule is the problem → [dealiiX-platform#215](https://github.com/2listic/dealiiX-platform/issues/215) |
+| 3 | the collections↔math fixture loses two edges when loaded in the editor | the fixture is correct; the editor's rule is the problem → [dealiiX-platform#215](https://github.com/2listic/coral/issues/215) |
 
 **One change worth making here**, one line: the comment above `COLLECTION_TYPES` in `primitives.py`
 says "JSON cannot express a literal set or dict". The C++ backend does exactly that
@@ -61,7 +61,7 @@ Neither is a defect; both bound what the feature is useful for today.
 | surface a node's `name` (ids address, names describe) | [#32](https://github.com/2listic/coral-python/issues/32) |
 | `nodeports.py` — one helper for three copies of the same step | [#33](https://github.com/2listic/coral-python/issues/33) |
 | a class annotation renders as `any`, so class wiring is unchecked in the editor | [#34](https://github.com/2listic/coral-python/issues/34) |
-| the editor's edge check disagrees with this backend, and drops edges on import | [dealiiX-platform#215](https://github.com/2listic/dealiiX-platform/issues/215) |
+| the editor's edge check disagrees with this backend, and drops edges on import | [dealiiX-platform#215](https://github.com/2listic/coral/issues/215) |
 | emit per-node status files for `--touch-dir` | [#30](https://github.com/2listic/coral-python/issues/30) |
 | collection parity with the C++ elementary types (a literal collection primitive) | [#35](https://github.com/2listic/coral-python/issues/35) |
 
