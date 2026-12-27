@@ -97,7 +97,7 @@ class TestTheGoldenDescribesThisPlugin:
         WHEN their constructor entries are read
         THEN each takes three inputs in port order: the domain, then the x and y resolutions."""
         for key in ("PhiFlowStaggeredGrid", "PhiFlowCenteredGrid"):
-            names = [arg["name"] for arg in registry[key]["arguments"]]
+            names = [registry[key]["arguments"][i]["name"] for i in registry[key]["inputs"]]
             assert names == ["domain_box", "resolution_x", "resolution_y"], key
 
     def test_the_geometry_getters_are_method_nodes(self, registry):

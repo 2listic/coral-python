@@ -1,7 +1,7 @@
 """Stage 5 — ``coral_app.registry``: rendering the port table into ``node_types.json``.
 
 This file owns the **format**, which is one half of the contract with the DealiiX platform: what keys
-an entry has, how ports are numbered, when ``outputs`` is ``[-1]``, which string a socket type gets.
+an entry has, how ports are numbered, how outputs are named, which string a socket type gets.
 All of that is the host's, so all of it is asserted against the designed specimen — never against a
 plugin's surface.
 
@@ -168,18 +168,17 @@ class TestFunctionEntries:
         assert entry["inputs"] == [0, 1]
         assert entry["outputs"] == [2]
         assert inputs_of(entry) == [
-            {"connection_type": "input", "type": "float", "name": "a"},
-            {"connection_type": "input", "type": "float", "name": "b"},
+            {"connection_type": "input", "type": "float", "name": "a", "port_id": "a"},
+            {"connection_type": "input", "type": "float", "name": "b", "port_id": "b"},
         ]
-        assert outputs_of(entry) == [{"connection_type": "output", "type": "float", "name": ""}]
+        assert outputs_of(entry) == [
+            {"connection_type": "output", "type": "float", "name": "result", "port_id": "result"}
+        ]
 
     def test_a_zero_input_function(self, registry):
         """GIVEN a function taking nothing
         WHEN its entry is read
-        THEN `inputs` is empty and its output is port 0.
-
-        New for the platform when the builtins arrived: a primitive also takes no input, but uses
-        `outputs: [-1]`."""
+        THEN `inputs` is empty and its output is port 0."""
         entry = registry["make_one"]
 
         assert entry["inputs"] == []
@@ -211,7 +210,9 @@ class TestFunctionEntries:
         THEN its input socket is 'any' and it declares no output."""
         entry = registry["unannotated"]
 
-        assert inputs_of(entry) == [{"connection_type": "input", "type": "any", "name": "value"}]
+        assert inputs_of(entry) == [
+            {"connection_type": "input", "type": "any", "name": "value", "port_id": "value"}
+        ]
         assert entry["outputs"] == []
 
     def test_an_explicit_any_renders_as_any(self, registry):
@@ -239,14 +240,21 @@ class TestConstructorAndMethodEntries:
     def test_a_constructor_omits_self_and_outputs_minus_one(self, registry):
         """GIVEN a class
         WHEN its constructor entry is read
-        THEN its inputs are the __init__ parameters without self, and `outputs` is [-1].
-
-        `[-1]` with no output argument is the format's convention for "one unnamed output"."""
+        THEN the instance follows the constructor inputs."""
         entry = registry["Accumulator"]
 
-        assert inputs_of(entry) == [{"connection_type": "input", "type": "float", "name": "start"}]
-        assert entry["outputs"] == [-1]
-        assert outputs_of(entry) == []
+        assert inputs_of(entry) == [
+            {"connection_type": "input", "type": "float", "name": "start", "port_id": "start"}
+        ]
+        assert entry["outputs"] == [1]
+        assert outputs_of(entry) == [
+            {
+                "connection_type": "output",
+                "type": "Accumulator",
+                "name": "result",
+                "port_id": "result",
+            }
+        ]
 
     def test_a_method_takes_the_instance_at_port_zero(self, registry):
         """GIVEN a method with one parameter
@@ -255,8 +263,8 @@ class TestConstructorAndMethodEntries:
         entry = registry["Accumulator.add"]
 
         assert inputs_of(entry) == [
-            {"connection_type": "input", "type": "Accumulator", "name": "self"},
-            {"connection_type": "input", "type": "float", "name": "amount"},
+            {"connection_type": "input", "type": "Accumulator", "name": "self", "port_id": "self"},
+            {"connection_type": "input", "type": "float", "name": "amount", "port_id": "amount"},
         ]
         assert entry["outputs"] == [2]
 
@@ -308,22 +316,12 @@ class TestOutputNames:
 
         assert names == ["total"]
 
-    def test_every_undecorated_output_is_unnamed(self, registry):
-        """GIVEN the specimen registry, where only four entries carry outputs=
-        WHEN every other entry's output arguments are read
-        THEN each has the name "": a name nobody declared is never invented."""
-        decorated = {"split_triple", "Accumulator.add", "PreciseAccumulator.add", "Ledger.add"}
-        names = {
-            node_type: [arg["name"] for arg in outputs_of(entry)]
-            for node_type, entry in registry.items()
-            if node_type not in decorated
-        }
-
-        assert {node_type: n for node_type, n in names.items() if any(n)} == {}
-
-
-class TestDeclaredNames:
-    """What ``name=`` and ``inputs=`` declare reaches the file: an entry's key, an input's name."""
+    def test_all_ports_have_identifiers(self, registry):
+        for entry in registry.values():
+            for side in ("inputs", "outputs"):
+                ports = [entry["arguments"][index] for index in entry[side]]
+                assert all(port["port_id"] and port["name"] for port in ports)
+                assert len({port["port_id"] for port in ports}) == len(ports)
 
     def test_an_input_label_is_the_argument_s_name(self):
         """GIVEN a function declared with inputs= relabelling one parameter
@@ -338,6 +336,7 @@ class TestDeclaredNames:
         registry = generate_registry(plugin.functions(), list(PRIMITIVES_MAP))
 
         assert [arg["name"] for arg in inputs_of(registry["scale"])] == ["value", "by"]
+        assert [arg["port_id"] for arg in inputs_of(registry["scale"])] == ["value", "factor"]
 
     def test_a_renamed_method_is_keyed_by_its_declared_name(self):
         """GIVEN a method declared under a name other than its attribute
@@ -402,7 +401,7 @@ class TestClassSockets:
         )
 
         assert inputs_of(registry["Car"]) == [
-            {"connection_type": "input", "type": "Engine", "name": "engine"}
+            {"connection_type": "input", "type": "Engine", "name": "engine", "port_id": "engine"}
         ]
 
     def test_a_return_annotated_with_a_registered_class_carries_its_key(self):
@@ -423,7 +422,7 @@ class TestClassSockets:
         )
 
         assert outputs_of(registry["build"]) == [
-            {"connection_type": "output", "type": "Engine", "name": ""}
+            {"connection_type": "output", "type": "Engine", "name": "result", "port_id": "result"}
         ]
 
 
@@ -617,14 +616,16 @@ class TestPrimitiveEntries:
     def test_a_primitive_entry(self, registry):
         """GIVEN a primitive type
         WHEN its entry is read
-        THEN it has an empty `arguments`, a `value`, no inputs, and `outputs: [-1]`."""
+        THEN it has a value, no inputs and an explicit result."""
         entry = registry["int"]
 
         assert entry == {
-            "arguments": [],
+            "arguments": [
+                {"connection_type": "output", "type": "int", "name": "result", "port_id": "result"}
+            ],
             "value": "",
             "inputs": [],
-            "outputs": [-1],
+            "outputs": [0],
             "node_type": "primitive",
             "type": "int",
         }
@@ -636,10 +637,17 @@ class TestPrimitiveEntries:
         THEN it is a primitive entry whose `value` is the empty literal: the editor copies it into a
         dropped node, which is then a valid empty collection rather than an unparsable ``""``."""
         assert registry[collection] == {
-            "arguments": [],
+            "arguments": [
+                {
+                    "connection_type": "output",
+                    "type": collection,
+                    "name": "result",
+                    "port_id": "result",
+                }
+            ],
             "value": value,
             "inputs": [],
-            "outputs": [-1],
+            "outputs": [0],
             "node_type": "primitive",
             "type": collection,
         }
@@ -708,6 +716,7 @@ class TestBuiltinCollectionEntries:
             "connection_type": "input",
             "type": "list",
             "name": "lst",
+            "port_id": "lst",
         }
 
     def test_each_creator_returns_its_own_collection_type(self, host_registry):
@@ -737,6 +746,7 @@ class TestBuiltinCollectionEntries:
             "connection_type": "input",
             "type": "any",
             "name": "item",
+            "port_id": "item",
         }
 
     def test_extractors_return_any(self, host_registry):
@@ -760,7 +770,12 @@ class TestBuiltinCollectionEntries:
         arguments = host_registry["set_to_list"]["arguments"]
 
         assert arguments[0]["type"] == "set"
-        assert arguments[1] == {"connection_type": "output", "type": "list", "name": ""}
+        assert arguments[1] == {
+            "connection_type": "output",
+            "type": "list",
+            "name": "result",
+            "port_id": "result",
+        }
 
 
 class TestSelection:

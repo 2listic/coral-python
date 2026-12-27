@@ -929,7 +929,7 @@ class TestInputLabels:
 
         table = build_port_table(function_map=plugin.functions())
 
-        assert table["annotated"].inputs == [Port("a", int), Port("text", str)]
+        assert table["annotated"].inputs == [Port("a", int), Port("text", str, parameter="b")]
 
     def test_a_key_naming_no_parameter_is_refused(self):
         """GIVEN inputs= naming a parameter the callable does not have
@@ -990,7 +990,7 @@ class TestInputLabels:
 
         table = build_port_table(function_map=plugin.functions())
 
-        assert table["unannotated"].inputs == [Port("value", float)]
+        assert table["unannotated"].inputs == [Port("value", float, parameter="x")]
 
     def test_annotations_are_keyed_by_parameter_not_by_label(self):
         """GIVEN a parameter relabelled with inputs=, and annotations= keyed by the label
