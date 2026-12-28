@@ -15,6 +15,7 @@ by the ``coral-py`` launcher.
 """
 
 import argparse
+import os
 
 from coral_app import discover
 from coral_app.executor import WorkflowExecutor
@@ -87,7 +88,11 @@ def main():
         help="List the installed plugins, one name per line: the values -p accepts.",
     )
 
+    subparsers.add_parser("exchange", help="Read one Coral v1 request from standard input.")
     args = parser.parse_args()
+    if args.command == "exchange":
+        from .exchange import exchange
+        return exchange(_resolve_plugins(parser, args.plugin or os.environ.get("CORAL_PLUGINS", "")))
     plugins = _resolve_plugins(parser, args.plugin)
 
     if args.command == "register":
