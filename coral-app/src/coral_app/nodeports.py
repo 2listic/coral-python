@@ -66,6 +66,7 @@ class Port:
     name: str
     annotation: Any
     instance: bool = False
+    parameter: str | None = None  # Original key when the decorator changes the label.
 
 
 @dataclass(frozen=True)
@@ -198,6 +199,7 @@ def _parameters(
         Port(
             declaration.inputs.get(param.name, param.name),
             declaration.annotations.get(param.name, _annotation(param)),
+            parameter=param.name if param.name in declaration.inputs else None,
         )
         for param in params
     ]

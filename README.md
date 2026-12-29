@@ -7,6 +7,24 @@ wheels; end users *install* those wheels with `pip` and never touch uv.
 - [Development setup](#development-setup) — developers: `uv` only, ending in the wheels.
 - [Installation](#installation) — end users: `pip` only, starting from the wheels.
 
+## Coral v1 workflow exchange
+
+Select a **V1 compatible backend** with CLI transport in Coral's Programs
+section. Use the installed `coral` executable. Set `CORAL_PLUGINS` to a
+comma-separated list of installed plugins, for example `math`.
+
+```sh
+echo '{"version":1,"operation":"describe"}' | CORAL_PLUGINS=math coral exchange
+```
+
+Each invocation reads one JSON request from stdin and writes one reply to
+stdout. Connect registered nodes by their published port IDs. Use the
+digests from `describe` for `validate` and `submit`. Submission runs a flat
+graph synchronously. Read its terminal snapshot with `status` and the
+returned `run_id`. The process stores snapshots under
+`$XDG_STATE_HOME/coral-python/runs` or `~/.local/state/coral-python/runs`.
+The adapter does not accept conditional nodes or instance ports.
+
 ## Development setup
 
 For working *on* coral-python. This is a

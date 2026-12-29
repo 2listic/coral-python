@@ -1,90 +1,153 @@
 {
   "int": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "int",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "int"
   },
   "float": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "float",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "float"
   },
   "str": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "str",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "str"
   },
   "bool": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "bool",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "false",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "bool"
   },
   "any": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "any",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "any"
   },
   "none": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "none",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "none"
   },
   "list": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "list",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "[]",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "list"
   },
   "set": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "set",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "[]",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "set"
   },
   "dict": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "dict",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "{}",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "dict"
@@ -93,47 +156,56 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "velocity_grid",
         "type": "any",
         "name": "velocity_grid"
       },
       {
         "connection_type": "input",
+        "port_id": "smoke_grid",
         "type": "any",
         "name": "smoke_grid"
       },
       {
         "connection_type": "input",
+        "port_id": "time_steps",
         "type": "int",
         "name": "time_steps"
       },
       {
         "connection_type": "input",
+        "port_id": "dt",
         "type": "float",
         "name": "dt"
       },
       {
         "connection_type": "input",
+        "port_id": "substeps",
         "type": "int",
         "name": "substeps"
       },
       {
         "connection_type": "input",
+        "port_id": "obstacles",
         "type": "any",
         "name": "obstacles"
       },
       {
         "connection_type": "output",
         "type": "any",
+        "port_id": "velocity",
         "name": "velocity"
       },
       {
         "connection_type": "output",
         "type": "any",
+        "port_id": "smoke",
         "name": "smoke"
       },
       {
         "connection_type": "output",
         "type": "any",
+        "port_id": "pressure",
         "name": "pressure"
       }
     ],
@@ -157,38 +229,45 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "smoke_trajectory",
         "type": "any",
         "name": "smoke_trajectory"
       },
       {
         "connection_type": "input",
+        "port_id": "output_filename",
         "type": "str",
         "name": "output_filename"
       },
       {
         "connection_type": "input",
+        "port_id": "frame_time",
         "type": "int",
         "name": "frame_time"
       },
       {
         "connection_type": "input",
+        "port_id": "fps",
         "type": "int",
         "name": "fps"
       },
       {
         "connection_type": "input",
+        "port_id": "dpi",
         "type": "int",
         "name": "dpi"
       },
       {
         "connection_type": "input",
+        "port_id": "obstacles",
         "type": "any",
         "name": "obstacles"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -209,38 +288,45 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "geom1",
         "type": "any",
         "name": "geom1"
       },
       {
         "connection_type": "input",
+        "port_id": "geom2",
         "type": "any",
         "name": "geom2"
       },
       {
         "connection_type": "input",
+        "port_id": "geom3",
         "type": "any",
         "name": "geom3"
       },
       {
         "connection_type": "input",
+        "port_id": "geom4",
         "type": "any",
         "name": "geom4"
       },
       {
         "connection_type": "input",
+        "port_id": "geom5",
         "type": "any",
         "name": "geom5"
       },
       {
         "connection_type": "input",
+        "port_id": "geom6",
         "type": "any",
         "name": "geom6"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -262,7 +348,8 @@
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [],
@@ -276,18 +363,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "input",
+        "port_id": "item",
         "type": "any",
         "name": "item"
       },
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -304,18 +394,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "input",
+        "port_id": "index",
         "type": "int",
         "name": "index"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -332,13 +425,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "output",
         "type": "int",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -354,18 +449,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "input",
+        "port_id": "index",
         "type": "int",
         "name": "index"
       },
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -383,7 +481,8 @@
       {
         "connection_type": "output",
         "type": "set",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [],
@@ -397,18 +496,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "input",
+        "port_id": "item",
         "type": "any",
         "name": "item"
       },
       {
         "connection_type": "output",
         "type": "set",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -425,13 +527,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -447,13 +551,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "output",
         "type": "int",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -469,18 +575,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "input",
+        "port_id": "item",
         "type": "any",
         "name": "item"
       },
       {
         "connection_type": "output",
         "type": "set",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -498,7 +607,8 @@
       {
         "connection_type": "output",
         "type": "dict",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [],
@@ -512,23 +622,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "input",
+        "port_id": "key",
         "type": "any",
         "name": "key"
       },
       {
         "connection_type": "input",
+        "port_id": "value",
         "type": "any",
         "name": "value"
       },
       {
         "connection_type": "output",
         "type": "dict",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -546,18 +660,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "input",
+        "port_id": "key",
         "type": "any",
         "name": "key"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -574,13 +691,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "output",
         "type": "int",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -596,18 +715,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "input",
+        "port_id": "key",
         "type": "any",
         "name": "key"
       },
       {
         "connection_type": "output",
         "type": "dict",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -624,13 +746,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "x",
         "type": "float",
         "name": "x"
       },
       {
         "connection_type": "input",
+        "port_id": "y",
         "type": "float",
         "name": "y"
+      },
+      {
+        "connection_type": "output",
+        "type": "PhiFlowBox",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -638,7 +768,7 @@
       1
     ],
     "outputs": [
-      -1
+      2
     ],
     "node_type": "constructor",
     "type": "PhiFlowBox"
@@ -647,18 +777,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "x",
         "type": "float",
         "name": "x"
       },
       {
         "connection_type": "input",
+        "port_id": "y",
         "type": "float",
         "name": "y"
       },
       {
         "connection_type": "input",
+        "port_id": "radius",
         "type": "float",
         "name": "radius"
+      },
+      {
+        "connection_type": "output",
+        "type": "PhiFlowSphere",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -667,7 +806,7 @@
       2
     ],
     "outputs": [
-      -1
+      3
     ],
     "node_type": "constructor",
     "type": "PhiFlowSphere"
@@ -676,18 +815,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "domain_box",
         "type": "any",
         "name": "domain_box"
       },
       {
         "connection_type": "input",
+        "port_id": "resolution_x",
         "type": "int",
         "name": "resolution_x"
       },
       {
         "connection_type": "input",
+        "port_id": "resolution_y",
         "type": "int",
         "name": "resolution_y"
+      },
+      {
+        "connection_type": "output",
+        "type": "PhiFlowStaggeredGrid",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -696,7 +844,7 @@
       2
     ],
     "outputs": [
-      -1
+      3
     ],
     "node_type": "constructor",
     "type": "PhiFlowStaggeredGrid"
@@ -705,18 +853,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "domain_box",
         "type": "any",
         "name": "domain_box"
       },
       {
         "connection_type": "input",
+        "port_id": "resolution_x",
         "type": "int",
         "name": "resolution_x"
       },
       {
         "connection_type": "input",
+        "port_id": "resolution_y",
         "type": "int",
         "name": "resolution_y"
+      },
+      {
+        "connection_type": "output",
+        "type": "PhiFlowCenteredGrid",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -725,7 +882,7 @@
       2
     ],
     "outputs": [
-      -1
+      3
     ],
     "node_type": "constructor",
     "type": "PhiFlowCenteredGrid"
@@ -734,23 +891,33 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "center_x",
         "type": "float",
         "name": "center_x"
       },
       {
         "connection_type": "input",
+        "port_id": "center_y",
         "type": "float",
         "name": "center_y"
       },
       {
         "connection_type": "input",
+        "port_id": "half_size_x",
         "type": "float",
         "name": "half_size_x"
       },
       {
         "connection_type": "input",
+        "port_id": "half_size_y",
         "type": "float",
         "name": "half_size_y"
+      },
+      {
+        "connection_type": "output",
+        "type": "PhiFlowCuboid",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -760,7 +927,7 @@
       3
     ],
     "outputs": [
-      -1
+      4
     ],
     "node_type": "constructor",
     "type": "PhiFlowCuboid"
@@ -769,13 +936,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PhiFlowBox",
         "name": "self"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -791,13 +960,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PhiFlowSphere",
         "name": "self"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -813,13 +984,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PhiFlowStaggeredGrid",
         "name": "self"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -835,13 +1008,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PhiFlowCenteredGrid",
         "name": "self"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -857,13 +1032,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PhiFlowCuboid",
         "name": "self"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [

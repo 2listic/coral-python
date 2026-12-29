@@ -17,15 +17,7 @@ def _create_input_argument(port: Port, class_names: Mapping[type, str]) -> Dict:
     """Create an input argument dictionary"""
     return {
         "connection_type": "input",
-        "type": python_type_to_string(port.annotation, class_names),
-        "name": port.name,
-    }
-
-
-def _create_output_argument(port: Port, class_names: Mapping[type, str]) -> Dict:
-    """Create an output argument dictionary; its name is ``""`` unless the callable declared one."""
-    return {
-        "connection_type": "output",
+        "port_id": port.parameter or port.name,
         "type": python_type_to_string(port.annotation, class_names),
         "name": port.name,
     }
@@ -51,7 +43,18 @@ def _number_outputs(ports: NodePorts, first_idx: int, class_names: Mapping[type,
     Returns:
         tuple: (output_arguments, output_indices)
     """
-    arguments = [_create_output_argument(port, class_names) for port in ports.outputs]
+    arguments = []
+    for index, port in enumerate(ports.outputs):
+        # A declaration names all results or none. Keep unnamed tuple slots distinct.
+        name = port.name or ("result" if len(ports.outputs) == 1 else f"result_{index}")
+        arguments.append(
+            {
+                "connection_type": "output",
+                "type": python_type_to_string(port.annotation, class_names),
+                "port_id": name,
+                "name": name,
+            }
+        )
     return arguments, list(range(first_idx, first_idx + len(ports.outputs)))
 
 
@@ -84,9 +87,6 @@ def _add_class(
     """Add a class's entry to the registry, keyed by the class name: its constructor node, or
     an abstract entry.
 
-    The instance a constructor produces is written as ``outputs: [-1]`` with no output argument —
-    the file format's convention for "one unnamed output".
-
     An abstract class gets the same entry with ``node_type: "abstract"`` and ``outputs: []``: it
     builds nothing, so it has neither inputs nor an instance to output. This is the C++ backend's
     shape for a type that is never constructed. Its key still types sockets.
@@ -98,11 +98,13 @@ def _add_class(
     """
     arguments, inputs = _number_inputs(ports, class_names)
 
+    output_arguments, outputs = _number_outputs(ports, len(inputs), class_names)
+    arguments.extend(output_arguments)
     abstract = ports.kind == ABSTRACT
     entry = {
         "arguments": arguments,
         "inputs": inputs,
-        "outputs": [] if abstract else [-1],
+        "outputs": outputs,
         "node_type": "abstract" if abstract else "constructor",
         "type": class_name,
     }
@@ -147,12 +149,12 @@ def generate_registry(
     primitives: List[str] = None,
     class_map: Dict[str, ClassDeclaration] = None,
 ) -> Dict:
-    """Generate the node registry in the DealiiX platform format.
+    """Generate the node registry in the Coral format.
 
     Describes the given function/class maps as a port table (stage 2) and renders it into a dict
     keyed by each node's ``type`` string (primitives by type name, functions by name, constructors
     and abstract classes by class name, methods by ``Class.method``). Everything about the *file
-    format* — argument dicts, index numbering, the ``[-1]`` convention — is decided here; the
+    format* — argument dicts, index numbering, stable port IDs — is decided here; the
     arity and annotations come from the port table, which the executor reads too.
 
     A socket typed with a registered class carries the class's key in ``class_map``, the same
@@ -192,15 +194,13 @@ def generate_registry(
     # registered under two keys, so this inversion loses nothing.
     class_names = {declaration.target: name for name, declaration in (class_map or {}).items()}
 
-    # Add primitive types, keyed by the primitive type name. Primitives take no inputs, but the
-    # empty `arguments` list is required: the platform's registry validator skips any entry lacking
-    # an `arguments` key.
     for prim_type in primitives:
+        arguments, outputs = _number_outputs(port_table[prim_type], 0, class_names)
         registry[prim_type] = {
-            "arguments": [],
+            "arguments": arguments,
             "value": DEFAULT_LITERAL.get(prim_type, ""),
             "inputs": [],
-            "outputs": [-1],
+            "outputs": outputs,
             "node_type": "primitive",
             "type": prim_type,
         }

@@ -1,90 +1,153 @@
 {
   "int": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "int",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "int"
   },
   "float": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "float",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "float"
   },
   "str": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "str",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "str"
   },
   "bool": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "bool",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "false",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "bool"
   },
   "any": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "any",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "any"
   },
   "none": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "none",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "none"
   },
   "list": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "list",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "[]",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "list"
   },
   "set": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "set",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "[]",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "set"
   },
   "dict": {
-    "arguments": [],
+    "arguments": [
+      {
+        "connection_type": "output",
+        "type": "dict",
+        "port_id": "result",
+        "name": "result"
+      }
+    ],
     "value": "{}",
     "inputs": [],
     "outputs": [
-      -1
+      0
     ],
     "node_type": "primitive",
     "type": "dict"
@@ -93,18 +156,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "field",
         "type": "PyPDEScalarField",
         "name": "field"
       },
       {
         "connection_type": "input",
+        "port_id": "boundary",
         "type": "str",
         "name": "boundary"
       },
       {
         "connection_type": "output",
         "type": "PyPDEScalarField",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -122,7 +188,8 @@
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [],
@@ -136,18 +203,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "input",
+        "port_id": "item",
         "type": "any",
         "name": "item"
       },
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -164,18 +234,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "input",
+        "port_id": "index",
         "type": "int",
         "name": "index"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -192,13 +265,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "output",
         "type": "int",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -214,18 +289,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "lst",
         "type": "list",
         "name": "lst"
       },
       {
         "connection_type": "input",
+        "port_id": "index",
         "type": "int",
         "name": "index"
       },
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -243,7 +321,8 @@
       {
         "connection_type": "output",
         "type": "set",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [],
@@ -257,18 +336,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "input",
+        "port_id": "item",
         "type": "any",
         "name": "item"
       },
       {
         "connection_type": "output",
         "type": "set",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -285,13 +367,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "output",
         "type": "list",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -307,13 +391,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "output",
         "type": "int",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -329,18 +415,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "s",
         "type": "set",
         "name": "s"
       },
       {
         "connection_type": "input",
+        "port_id": "item",
         "type": "any",
         "name": "item"
       },
       {
         "connection_type": "output",
         "type": "set",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -358,7 +447,8 @@
       {
         "connection_type": "output",
         "type": "dict",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [],
@@ -372,23 +462,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "input",
+        "port_id": "key",
         "type": "any",
         "name": "key"
       },
       {
         "connection_type": "input",
+        "port_id": "value",
         "type": "any",
         "name": "value"
       },
       {
         "connection_type": "output",
         "type": "dict",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -406,18 +500,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "input",
+        "port_id": "key",
         "type": "any",
         "name": "key"
       },
       {
         "connection_type": "output",
         "type": "any",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -434,13 +531,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "output",
         "type": "int",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -456,18 +555,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "d",
         "type": "dict",
         "name": "d"
       },
       {
         "connection_type": "input",
+        "port_id": "key",
         "type": "any",
         "name": "key"
       },
       {
         "connection_type": "output",
         "type": "dict",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -495,13 +597,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "x",
         "type": "int",
         "name": "x"
       },
       {
         "connection_type": "input",
+        "port_id": "y",
         "type": "int",
         "name": "y"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEUnitGrid",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -509,7 +619,7 @@
       1
     ],
     "outputs": [
-      -1
+      2
     ],
     "node_type": "constructor",
     "type": "PyPDEUnitGrid",
@@ -521,13 +631,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "bounds",
         "type": "str",
         "name": "bounds"
       },
       {
         "connection_type": "input",
+        "port_id": "shape",
         "type": "str",
         "name": "shape"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDECartesianGrid",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -535,7 +653,7 @@
       1
     ],
     "outputs": [
-      -1
+      2
     ],
     "node_type": "constructor",
     "type": "PyPDECartesianGrid",
@@ -547,18 +665,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "grid",
         "type": "PyPDEGridBase",
         "name": "grid"
       },
       {
         "connection_type": "input",
+        "port_id": "field_type",
         "type": "str",
         "name": "field_type"
       },
       {
         "connection_type": "input",
+        "port_id": "data",
         "type": "str",
         "name": "data"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEScalarField",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -567,7 +694,7 @@
       2
     ],
     "outputs": [
-      -1
+      3
     ],
     "node_type": "constructor",
     "type": "PyPDEScalarField"
@@ -576,18 +703,27 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "filename",
         "type": "str",
         "name": "filename"
       },
       {
         "connection_type": "input",
+        "port_id": "write_mode",
         "type": "str",
         "name": "write_mode"
       },
       {
         "connection_type": "input",
+        "port_id": "interrupts",
         "type": "float",
         "name": "interrupts"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEFileStorage",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -596,7 +732,7 @@
       2
     ],
     "outputs": [
-      -1
+      3
     ],
     "node_type": "constructor",
     "type": "PyPDEFileStorage"
@@ -605,23 +741,33 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "filename",
         "type": "str",
         "name": "filename"
       },
       {
         "connection_type": "input",
+        "port_id": "framerate",
         "type": "int",
         "name": "framerate"
       },
       {
         "connection_type": "input",
+        "port_id": "dpi",
         "type": "int",
         "name": "dpi"
       },
       {
         "connection_type": "input",
+        "port_id": "bitrate",
         "type": "int",
         "name": "bitrate"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEMovie",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -631,7 +777,7 @@
       3
     ],
     "outputs": [
-      -1
+      4
     ],
     "node_type": "constructor",
     "type": "PyPDEMovie"
@@ -640,13 +786,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "movie",
         "type": "PyPDEMovie",
         "name": "movie"
       },
       {
         "connection_type": "input",
+        "port_id": "interrupts",
         "type": "float",
         "name": "interrupts"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEPlotTracker",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -654,7 +808,7 @@
       1
     ],
     "outputs": [
-      -1
+      2
     ],
     "node_type": "constructor",
     "type": "PyPDEPlotTracker"
@@ -663,15 +817,22 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "diffusivity",
         "type": "float",
         "name": "diffusivity"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEDiffusionPDE",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
       0
     ],
     "outputs": [
-      -1
+      1
     ],
     "node_type": "constructor",
     "type": "PyPDEDiffusionPDE"
@@ -691,13 +852,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "radius",
         "type": "float",
         "name": "radius"
       },
       {
         "connection_type": "input",
+        "port_id": "center",
         "type": "str",
         "name": "center"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDECircle",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -705,7 +874,7 @@
       1
     ],
     "outputs": [
-      -1
+      2
     ],
     "node_type": "constructor",
     "type": "PyPDECircle",
@@ -717,13 +886,21 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "center",
         "type": "str",
         "name": "center"
       },
       {
         "connection_type": "input",
+        "port_id": "sides",
         "type": "str",
         "name": "sides"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDERectangle",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -731,7 +908,7 @@
       1
     ],
     "outputs": [
-      -1
+      2
     ],
     "node_type": "constructor",
     "type": "PyPDERectangle",
@@ -743,33 +920,45 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "diffusivity",
         "type": "float",
         "name": "diffusivity"
       },
       {
         "connection_type": "input",
+        "port_id": "dx",
         "type": "float",
         "name": "dx"
       },
       {
         "connection_type": "input",
+        "port_id": "grid",
         "type": "PyPDECartesianGrid",
         "name": "grid"
       },
       {
         "connection_type": "input",
+        "port_id": "source",
         "type": "PyPDEShape",
         "name": "source"
       },
       {
         "connection_type": "input",
+        "port_id": "absorber",
         "type": "PyPDEShape",
         "name": "absorber"
       },
       {
         "connection_type": "input",
+        "port_id": "obstacle",
         "type": "PyPDEShape",
         "name": "obstacle"
+      },
+      {
+        "connection_type": "output",
+        "type": "PyPDEObstacleDiffusionPDE",
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -781,7 +970,7 @@
       5
     ],
     "outputs": [
-      -1
+      6
     ],
     "node_type": "constructor",
     "type": "PyPDEObstacleDiffusionPDE"
@@ -790,11 +979,13 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PyPDEScalarField",
         "name": "self"
       },
       {
         "connection_type": "input",
+        "port_id": "filename",
         "type": "str",
         "name": "filename"
       }
@@ -811,11 +1002,13 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PyPDEScalarField",
         "name": "self"
       },
       {
         "connection_type": "input",
+        "port_id": "filename",
         "type": "str",
         "name": "filename"
       }
@@ -832,33 +1025,39 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PyPDEDiffusionPDE",
         "name": "self"
       },
       {
         "connection_type": "input",
+        "port_id": "state",
         "type": "PyPDEScalarField",
         "name": "state"
       },
       {
         "connection_type": "input",
+        "port_id": "t_range",
         "type": "int",
         "name": "t_range"
       },
       {
         "connection_type": "input",
+        "port_id": "storage",
         "type": "PyPDEFileStorage",
         "name": "storage"
       },
       {
         "connection_type": "input",
+        "port_id": "plot",
         "type": "PyPDEPlotTracker",
         "name": "plot"
       },
       {
         "connection_type": "output",
         "type": "PyPDEScalarField",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -878,13 +1077,15 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PyPDEObstacleDiffusionPDE",
         "name": "self"
       },
       {
         "connection_type": "output",
         "type": "PyPDEScalarField",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [
@@ -900,33 +1101,39 @@
     "arguments": [
       {
         "connection_type": "input",
+        "port_id": "self",
         "type": "PyPDEObstacleDiffusionPDE",
         "name": "self"
       },
       {
         "connection_type": "input",
+        "port_id": "state",
         "type": "PyPDEScalarField",
         "name": "state"
       },
       {
         "connection_type": "input",
+        "port_id": "t_range",
         "type": "int",
         "name": "t_range"
       },
       {
         "connection_type": "input",
+        "port_id": "storage",
         "type": "PyPDEFileStorage",
         "name": "storage"
       },
       {
         "connection_type": "input",
+        "port_id": "plot",
         "type": "PyPDEPlotTracker",
         "name": "plot"
       },
       {
         "connection_type": "output",
         "type": "PyPDEScalarField",
-        "name": ""
+        "port_id": "result",
+        "name": "result"
       }
     ],
     "inputs": [

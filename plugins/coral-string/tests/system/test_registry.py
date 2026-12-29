@@ -106,7 +106,12 @@ class TestTheGoldenDescribesThisPlugin:
         reads to draw the node — so it is worth pinning where the content lives."""
         for key in ("StringProcessor.concatenate", "StringProcessor.repeat"):
             first = registry[key]["arguments"][0]
-            assert first == {"connection_type": "input", "type": "StringProcessor", "name": "self"}
+            assert first == {
+                "connection_type": "input",
+                "type": "StringProcessor",
+                "name": "self",
+                "port_id": "self",
+            }
 
     def test_the_golden_holds_no_foreign_plugin_entry(self, registry):
         """GIVEN the golden for this plugin alone
